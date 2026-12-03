@@ -92,10 +92,7 @@ tasks:
     mix run run/fly-db-dump.exs
 
   db.fly.restore.local: |
-    mix dev.db.init
-    mix run run/fly-db-local-restore.exs
-    mix ecto.migrate
-    mix run run/dev/seed.exs
+    mix run run/fly-db-local-restore.exs {{.CLI_ARGS}}
 
   ## Git ops https://github.com/zachdaniel/git_ops/blob/master/CHANGELOG.md
   ops: mix git_ops.project_info
